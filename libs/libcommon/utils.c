@@ -73,6 +73,7 @@ char *str_replace(const char *src, const char *from, const char *to)
             if ( match != NULL )
             {
                 size_t count = match - src;
+                size_t offset = dst - value;
                 char *temp;
                 size += tolen - fromlen;
                 temp = realloc(value, size);
@@ -81,7 +82,7 @@ char *str_replace(const char *src, const char *from, const char *to)
                     free(value);
                     return NULL;
                 }
-                dst = temp + (dst - value);
+                dst = temp + offset;
                 value = temp;
                 memmove(dst, src, count);
                 src += count;

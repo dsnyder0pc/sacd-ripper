@@ -131,7 +131,7 @@ struct id3_frame {
  */
 struct id3_framedesc {
 	uint32_t fd_id;
-	char fd_idstr[4];
+	char fd_idstr[5];
 	char *fd_description;
 };
 

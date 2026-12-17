@@ -65,7 +65,7 @@ scarletbook_handle_t *scarletbook_open(sacd_reader_t *sacd, int title)
 {
     scarletbook_handle_t *sb;
 
-    sb = (scarletbook_handle_t *) calloc(sizeof(scarletbook_handle_t), 1);
+    sb = (scarletbook_handle_t *) calloc(1, sizeof(scarletbook_handle_t));
     if (!sb)
         return NULL;
 
@@ -535,8 +535,7 @@ static int scarletbook_read_area_toc(scarletbook_handle_t *handle, int area_idx)
         }
         else if (strncmp((char *) p, "SACDTRL2", 8) == 0)
         {
-            area_tracklist_t *tracklist;
-            tracklist = area->area_tracklist_time = (area_tracklist_t *) p;
+            area->area_tracklist_time = (area_tracklist_t *) p;
             p += SACD_LSN_SIZE;
         }
         else

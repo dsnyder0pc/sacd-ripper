@@ -366,7 +366,7 @@ int main(int argc, char* argv[])
 
         if(opts.version){
             fwprintf(stdout, L"sacd_extract version " SACD_RIPPER_VERSION_STRING "\n");
-            fwprintf(stdout, L"git repository: " SACD_RIPPER_REPO "\n", s_wchar);
+            fwprintf(stdout, L"git repository: " SACD_RIPPER_REPO "\n");
             nogo = 1;
         }
 
