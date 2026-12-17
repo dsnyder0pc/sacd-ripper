@@ -623,7 +623,10 @@ int main(int argc, char* argv[])
         }
 
 #ifndef _WIN32
-        freopen(0, "w", stdout);
+        if (freopen(0, "w", stdout) == NULL)
+        {
+            fprintf(stderr, "ERROR: Failed to reopen stdout.\n");
+        }
 #endif
         if (fwide(stdout, -1) >= 0)
         {

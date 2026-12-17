@@ -230,18 +230,28 @@ sacd_reader_t *sacd_open(const char *ppath)
 
             if (cdir >= 0)
             {
-                chdir(path_copy);
-                new_path = malloc(PATH_MAX + 1);
-                if (!new_path)
+                if (chdir(path_copy) == 0)
                 {
-                    free(path);
-                    return NULL;
+                    new_path = malloc(PATH_MAX + 1);
+                    if (!new_path)
+                    {
+                        if (fchdir(cdir) != 0) {}
+                        close(cdir);
+                        free(path);
+                        return NULL;
+                    }
+                    if (getcwd(new_path, PATH_MAX) != NULL)
+                    {
+                        free(path_copy);
+                        path_copy = new_path;
+                    }
+                    else
+                    {
+                        free(new_path);
+                    }
+                    if (fchdir(cdir) != 0) {}
                 }
-                getcwd(new_path, PATH_MAX);
-                fchdir(cdir);
                 close(cdir);
-                free(path_copy);
-                path_copy = new_path;
             }
         }
 #endif
