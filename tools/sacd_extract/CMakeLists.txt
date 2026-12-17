@@ -1,6 +1,6 @@
 # CMake build file for SACD Extract
 
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.10)
 
 # Mingw-w64 support
 OPTION(MINGW64 "Mingw-w64" NO)
@@ -14,7 +14,8 @@ if (MINGW64 MATCHES "YES")
 endif (MINGW64 MATCHES "YES")
 
 execute_process(
-    COMMAND git describe --tags --dirty --abbrev=64
+    COMMAND git describe --tags --always --dirty --abbrev=64
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     OUTPUT_VARIABLE GIT_COMMIT_HASH
     RESULT_VARIABLE GIT_COMMIT_HASH_RESULT
     OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -22,6 +23,7 @@ execute_process(
 
 execute_process(
     COMMAND git remote get-url origin
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     OUTPUT_VARIABLE GIT_REPO_URL
     RESULT_VARIABLE GIT_REPO_URL_RESULT
     OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -70,7 +72,7 @@ if(NOT CMAKE_BUILD_TYPE_UPPER STREQUAL "DEBUG")
         -Wall -Wextra -Wcast-align -Wpointer-arith -O3
         -Wno-unused-parameter)
   endif ()
-  if(NOT CMAKE_HOST_SYSTEM_PROCESSOR MATCHES "arm*")
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64|i[3-6]86|x86)$" OR MINGW64 MATCHES "YES")
     add_definitions(
         -msse2)
   endif ()
