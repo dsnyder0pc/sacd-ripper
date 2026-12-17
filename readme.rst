@@ -36,6 +36,8 @@ This fork adds the following additional features to the original sacd_extract.
 
 8. Stereo and multi-channel extraction in one shot: No longer need to run sacd_extract twice to extract stereo and multi-channel tracks.  In other words, the -2 and -m options can be used simultaneously for DSF/DSDIFF generation.
 
+9. Raspberry Pi 5 (ARM64 / aarch64) and modern GCC support: CMake automatically detects the target processor architecture (enabling ``-msse2`` only on x86/x86_64 and MinGW targets), and the codebase builds and runs natively on Raspberry Pi 5 hardware (64-bit Raspberry Pi OS) as well as x86_64 Linux with modern GCC (GCC 14+) without requiring ``-fcommon``.
+
 Development of this software is primarily done on Linux.  Functionality on Windows has been checked.  Windows binary needs to be compiled with Mingw-w64.  Visual Studio is no longer supported.
 
 Usage
@@ -88,7 +90,7 @@ Concurrently extract an ISO file to /home/user/blah/<album_name>.iso and all ste
 Compilation
 ===========
 
-Linux::
+Linux (x86_64 and ARM64 / Raspberry Pi 5)::
 
     $ cd tools/sacd_extract
     $ cmake .
